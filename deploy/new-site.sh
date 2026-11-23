@@ -8,6 +8,7 @@
 # Each domain is fully separate: own database, own admin, own content.
 set -euo pipefail
 cd "$(dirname "$0")"
+SCRIPT_DIR="$(pwd)"   # build_site changes directory, so remember where these scripts live
 . ./common.sh
 
 DOMAIN="${1:-}"
@@ -123,7 +124,7 @@ systemctl reload apache2
 # ---- Scheduler and queue worker -------------------------------------------
 echo "* * * * * $RUN_USER cd $APP && $PHP_BIN artisan schedule:run >> /dev/null 2>&1" > "/etc/cron.d/dd-$(echo "$DOMAIN" | tr '.' '-')"
 
-UNIT_SRC="$(pwd)/digitaldownloads-queue@.service"
+UNIT_SRC="$SCRIPT_DIR/digitaldownloads-queue@.service"
 if [ ! -f /etc/systemd/system/digitaldownloads-queue@.service ] || ! cmp -s "$UNIT_SRC" /etc/systemd/system/digitaldownloads-queue@.service; then
     cp "$UNIT_SRC" /etc/systemd/system/digitaldownloads-queue@.service
     systemctl daemon-reload
