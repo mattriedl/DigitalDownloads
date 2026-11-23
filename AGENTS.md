@@ -34,3 +34,5 @@ a setting (`App\Support\Settings`, `setting('key')`) or database content.
 - Backups: `deploy/backup-all.sh` (`dd-backup`, nightly cron from `install_scripts`); the
   backup includes `.env` because APP_KEY decrypts the encrypted settings.
 - Tests pass on SQLite and MySQL; don't assume auto-increment IDs in tests.
+- `search_engines_blocked` setting (`site:install --hidden`) hides test/staging installs:
+  noindex meta + X-Robots-Tag on every response, robots.txt `Disallow: /`, no IndexNow.

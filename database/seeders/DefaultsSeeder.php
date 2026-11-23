@@ -125,6 +125,7 @@ class DefaultsSeeder extends Seeder
                 'bing_site_verification' => null,
                 'indexnow_key' => bin2hex(random_bytes(16)),
                 'robots_txt_extra' => null,
+                'search_engines_blocked' => false,
             ],
             'ads' => [
                 'ads_enabled' => true,

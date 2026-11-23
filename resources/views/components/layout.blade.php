@@ -25,7 +25,7 @@
     <title>{{ $fullTitle }}</title>
     @if ($metaDescription)<meta name="description" content="{{ $metaDescription }}">@endif
     <link rel="canonical" href="{{ $canonical ?? url()->current() }}">
-    @if ($noindex)<meta name="robots" content="noindex, follow">@endif
+    @if ($noindex || setting('search_engines_blocked'))<meta name="robots" content="noindex, follow">@endif
     <meta property="og:site_name" content="{{ $siteName }}">
     <meta property="og:title" content="{{ $title ?: $fullTitle }}">
     @if ($metaDescription)<meta property="og:description" content="{{ $metaDescription }}">@endif

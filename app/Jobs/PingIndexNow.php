@@ -27,7 +27,7 @@ class PingIndexNow implements ShouldQueue
         $host = parse_url($siteUrl, PHP_URL_HOST);
 
         // Only live sites on a real domain; never ping from local or staging copies.
-        if ($key === '' || ! $host || ! app()->isProduction() || str_contains($host, 'localhost')) {
+        if ($key === '' || setting('search_engines_blocked') || ! $host || ! app()->isProduction() || str_contains($host, 'localhost')) {
             return;
         }
 

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\BlockSearchEngines;
 use App\Http\Middleware\LogOutBannedUsers;
 use App\Models\Redirect;
 use Illuminate\Foundation\Application;
@@ -15,7 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->web(append: [LogOutBannedUsers::class]);
+        $middleware->web(append: [LogOutBannedUsers::class, BlockSearchEngines::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

@@ -145,4 +145,31 @@ class SeoTest extends TestCase
         $item->update(['thumbnail' => UploadedFile::fake()->image('new.png', 300, 300)->store('thumbnails', 'public')]);
         Storage::disk('public')->assertMissing($resized);
     }
+
+    public function test_hidden_sites_block_every_search_engine(): void
+    {
+        $this->get('/')->assertHeaderMissing('X-Robots-Tag')->assertDontSee('noindex, follow', false);
+
+        app(Settings::class)->set('search_engines_blocked', true, 'seo');
+
+        $this->get('/')->assertOk()->assertHeader('X-Robots-Tag', 'noindex, nofollow')->assertSee('noindex, follow', false);
+        $this->get('/sitemap.xml')->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+        $robots = $this->get('/robots.txt')->assertOk()->getContent();
+        $this->assertSame("User-agent: *\nDisallow: /\n", $robots);
+
+        Http::fake();
+        $this->app['env'] = 'production';
+        app(Settings::class)->set('site_url', 'https://downloads.example.com');
+        (new PingIndexNow(['https://downloads.example.com/download/x']))->handle();
+        Http::assertNothingSent();
+    }
+
+    public function test_installer_can_create_a_hidden_site(): void
+    {
+        $this->artisan('site:install', [
+            '--name' => 'Staging', '--url' => 'https://downloads.example.com', '--admin-email' => 'a@example.com',
+            '--admin-password' => 'a-very-long-password', '--hidden' => true, '--force' => true, '--no-interaction' => true,
+        ])->assertSuccessful();
+        $this->assertTrue((bool) setting('search_engines_blocked'));
+    }
 }

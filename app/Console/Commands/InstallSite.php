@@ -33,6 +33,7 @@ class InstallSite extends Command
         {--admin-email= : First admin\'s email (login)}
         {--admin-password= : First admin\'s password (min 12 characters)}
         {--demo : Also load sample categories and items (staging only)}
+        {--hidden : Hide the site from search engines (test and staging sites)}
         {--force : Run even if the site is already installed}';
 
     protected $description = 'Install the download portal on this domain (tables, defaults, site identity, first admin)';
@@ -92,6 +93,9 @@ class InstallSite extends Command
             $settings->set('site_url', $url, 'general');
             if ($email) {
                 $settings->set('site_email', $email, 'general');
+            }
+            if ($this->option('hidden')) {
+                $settings->set('search_engines_blocked', true, 'seo');
             }
 
             return true;

@@ -53,7 +53,7 @@ class SiteSettings extends Page
     private const FIELDS = [
         'general' => ['site_name', 'site_tagline', 'site_url', 'site_email', 'timezone', 'items_per_page', 'registration_enabled', 'maintenance_message'],
         'branding' => ['logo', 'logo_dark', 'favicon', 'theme', 'primary_color', 'accent_color', 'footer_text', 'social_links'],
-        'seo' => ['seo_home_title', 'seo_home_description', 'seo_title_suffix', 'og_image', 'google_analytics_id', 'google_site_verification', 'bing_site_verification', 'robots_txt_extra'],
+        'seo' => ['seo_home_title', 'seo_home_description', 'seo_title_suffix', 'og_image', 'google_analytics_id', 'google_site_verification', 'bing_site_verification', 'robots_txt_extra', 'search_engines_blocked'],
         'ads' => ['ads_enabled', 'bannerpromote_script_url', 'countdown_enabled', 'countdown_seconds', 'adsense_publisher_id', 'ads_txt', 'consent_banner_enabled', 'consent_cmp_code'],
         'community' => ['reviews_enabled', 'reviews_require_approval', 'comments_enabled', 'comments_require_approval'],
         'integrations' => ['google_login_enabled', 'google_client_id', 'google_client_secret', 'captcha_provider', 'captcha_site_key', 'captcha_secret_key', 'live_chat_code', 'head_code', 'body_end_code', 'custom_css'],
@@ -122,6 +122,9 @@ class SiteSettings extends Page
                             ->helperText('1200×630 works best.'),
                     ]),
                     Section::make('Search engines and analytics')->columns(3)->schema([
+                        Toggle::make('search_engines_blocked')->label('Hide this site from search engines')
+                            ->helperText('For test and staging sites: every page is marked noindex, robots.txt blocks all crawlers and no IndexNow pings are sent. Turn off when the site goes live.')
+                            ->columnSpanFull(),
                         TextInput::make('google_analytics_id')->label('Google Analytics ID')->placeholder('G-XXXXXXX'),
                         TextInput::make('google_site_verification')->label('Google Search Console code'),
                         TextInput::make('bing_site_verification')->label('Bing Webmaster code'),
