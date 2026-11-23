@@ -39,14 +39,15 @@ SCRIPT_HOME="${SCRIPT_HOME:-/usr/local/lib/digitaldownloads}"
 install_scripts() {
     local src="$1"
     mkdir -p "$SCRIPT_HOME"
-    for f in common.sh deploy-all.sh new-site.sh backup-all.sh digitaldownloads-queue@.service; do
+    for f in common.sh deploy-all.sh new-site.sh backup-all.sh ssl-site.sh digitaldownloads-queue@.service; do
         [ -f "$src/$f" ] || continue
         cp "$src/$f" "$SCRIPT_HOME/.$f.tmp" && mv -f "$SCRIPT_HOME/.$f.tmp" "$SCRIPT_HOME/$f"
     done
     printf '#!/usr/bin/env bash\nexec bash %s/deploy-all.sh "$@"\n' "$SCRIPT_HOME" > /usr/local/bin/dd-deploy
     printf '#!/usr/bin/env bash\nexec bash %s/new-site.sh "$@"\n' "$SCRIPT_HOME" > /usr/local/bin/dd-new-site
     printf '#!/usr/bin/env bash\nexec bash %s/backup-all.sh "$@"\n' "$SCRIPT_HOME" > /usr/local/bin/dd-backup
-    chmod 755 /usr/local/bin/dd-deploy /usr/local/bin/dd-new-site /usr/local/bin/dd-backup
+    printf '#!/usr/bin/env bash\nexec bash %s/ssl-site.sh "$@"\n' "$SCRIPT_HOME" > /usr/local/bin/dd-ssl-site
+    chmod 755 /usr/local/bin/dd-deploy /usr/local/bin/dd-new-site /usr/local/bin/dd-backup /usr/local/bin/dd-ssl-site
     # Nightly backups of every site (added once; existing servers get it on their next deploy).
     [ -f /etc/cron.d/digitaldownloads-backup ] \
         || echo "40 3 * * * root /usr/local/bin/dd-backup >> $LOG_FILE 2>&1" > /etc/cron.d/digitaldownloads-backup

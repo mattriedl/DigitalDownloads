@@ -142,9 +142,8 @@ cat <<NEXT
 Done. Next steps for $DOMAIN:
 
   1. DNS: point $DOMAIN (and www) at this server in Cloudflare.
-  2. SSL: issue the certificate the same way as your other sites, e.g.
-       certbot --apache -d $DOMAIN -d www.$DOMAIN
-     (or certbot dns-cloudflare after adding the zone to the API token).
+  2. SSL: sudo dd-ssl-site $DOMAIN
+     (Cloudflare DNS check; the zone must be in the token in /root/.secrets/cloudflare.ini).
   3. Install the site and create its admin:
        cd $APP && sudo -u $RUN_USER php artisan site:install
 

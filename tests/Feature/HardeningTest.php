@@ -8,6 +8,7 @@ use App\Models\User;
 use Database\Seeders\DefaultsSeeder;
 use Database\Seeders\DemoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 
@@ -78,5 +79,20 @@ class HardeningTest extends TestCase
             @unlink(storage_path('framework/down'));
             @unlink(storage_path('framework/maintenance.php'));
         }
+    }
+
+    public function test_visitor_ip_comes_from_cloudflare_but_cannot_be_faked_directly(): void
+    {
+        Route::get('/_ip', fn (Request $r) => $r->ip().'|'.($r->secure() ? 'https' : 'http'));
+
+        // Through Cloudflare: the forwarded visitor IP and HTTPS are used.
+        $this->withServerVariables(['REMOTE_ADDR' => '172.70.1.1'])
+            ->get('/_ip', ['X-Forwarded-For' => '203.0.113.7', 'X-Forwarded-Proto' => 'https'])
+            ->assertSeeText('203.0.113.7|https');
+
+        // Straight to the server: the header is ignored.
+        $this->withServerVariables(['REMOTE_ADDR' => '198.51.100.9'])
+            ->get('/_ip', ['X-Forwarded-For' => '203.0.113.7'])
+            ->assertSeeText('198.51.100.9|http');
     }
 }
