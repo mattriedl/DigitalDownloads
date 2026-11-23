@@ -96,6 +96,8 @@ chmod 600 "$APP/.env"
 log "[$DOMAIN] Installing dependencies and building assets"
 build_site "$APP"
 as_user "$PHP_BIN" artisan key:generate --force
+# Tables first, so the queue worker started below has its jobs table (site:install adds the rest).
+as_user "$PHP_BIN" artisan migrate --force --no-interaction
 chmod -R ug+rwX "$APP/storage" "$APP/bootstrap/cache"
 
 # ---- Apache ----------------------------------------------------------------
