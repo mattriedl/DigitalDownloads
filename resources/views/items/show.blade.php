@@ -107,9 +107,10 @@
                 @endauth
                 <span class="flex items-center gap-1.5 text-xs text-muted sm:ml-auto"><x-ui-icon name="shield" class="size-4"/>Links checked daily</span>
             </div>
+            <x-member-cta variant="inline" class="mt-4"/>
         </header>
 
-        <x-ad-slot zone="item_below_download" :category="$item->category_id" class="my-5"/>
+        <x-ad-slot zone="item_below_download" :category="$item->category_id" :label="true" class="my-5"/>
 
         @if ($item->screenshots->isNotEmpty())
             <section class="mt-6" aria-labelledby="screens">

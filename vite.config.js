@@ -15,6 +15,14 @@ export default defineConfig({
                 bunny('Archivo Narrow', {
                     weights: [500, 600, 700],
                 }),
+                // Studio theme
+                bunny('Schibsted Grotesk', {
+                    weights: [400, 500, 600, 700],
+                }),
+                // Graphite theme (headings)
+                bunny('Bricolage Grotesque', {
+                    weights: [600, 700],
+                }),
             ],
         }),
         tailwindcss(),

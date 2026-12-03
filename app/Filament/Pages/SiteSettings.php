@@ -5,11 +5,13 @@ namespace App\Filament\Pages;
 use App\Filament\Concerns\AdminOnly;
 use App\Models\ActivityLog;
 use App\Support\Settings;
+use App\Support\Themes;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Forms\Components\ColorPicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\KeyValue;
+use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -52,7 +54,7 @@ class SiteSettings extends Page
     /** Which group each field belongs to, and which are stored encrypted. */
     private const FIELDS = [
         'general' => ['site_name', 'site_tagline', 'site_url', 'site_email', 'timezone', 'items_per_page', 'registration_enabled', 'maintenance_message'],
-        'branding' => ['logo', 'logo_dark', 'favicon', 'theme', 'primary_color', 'accent_color', 'footer_text', 'social_links'],
+        'branding' => ['logo', 'logo_dark', 'favicon', 'site_theme', 'theme', 'primary_color', 'accent_color', 'footer_text', 'social_links'],
         'seo' => ['seo_home_title', 'seo_home_description', 'seo_title_suffix', 'og_image', 'google_analytics_id', 'google_site_verification', 'bing_site_verification', 'robots_txt_extra', 'search_engines_blocked'],
         'ads' => ['ads_enabled', 'bannerpromote_script_url', 'countdown_enabled', 'countdown_seconds', 'adsense_publisher_id', 'ads_txt', 'consent_banner_enabled', 'consent_cmp_code'],
         'community' => ['reviews_enabled', 'reviews_require_approval', 'comments_enabled', 'comments_require_approval'],
@@ -98,12 +100,23 @@ class SiteSettings extends Page
                     ]),
                 ]),
                 Tab::make('Branding')->icon(Heroicon::OutlinedSwatch)->schema([
+                    Section::make('Theme')
+                        ->description('The look of the whole public site. Try one first: open the site with ?preview_theme=studio (or graphite, midnight) while signed in as staff.')
+                        ->schema([
+                            Radio::make('site_theme')->label('Site theme')->required()->live()
+                                ->options(Themes::options())->descriptions(Themes::descriptions()),
+                            Actions::make(collect(Themes::ALL)->keys()->map(fn ($key) => Action::make('preview_'.$key)
+                                ->label('Preview '.Themes::ALL[$key]['name'])->link()->icon(Heroicon::OutlinedEye)
+                                ->url(fn () => route('home', ['preview_theme' => $key]), shouldOpenInNewTab: true))->all()),
+                        ]),
                     Section::make()->columns(3)->schema([
                         FileUpload::make('logo')->image()->disk('public')->directory('branding')->maxSize(2048),
                         FileUpload::make('logo_dark')->label('Logo for dark backgrounds')->image()->disk('public')->directory('branding')->maxSize(2048),
                         FileUpload::make('favicon')->image()->disk('public')->directory('branding')->maxSize(512),
-                        ToggleButtons::make('theme')->inline()->options(['dark' => 'Dark', 'light' => 'Light', 'auto' => 'Match visitor'])->required(),
-                        ColorPicker::make('primary_color')->required(),
+                        ToggleButtons::make('theme')->label('Color mode')->inline()->options(['dark' => 'Dark', 'light' => 'Light', 'auto' => 'Match visitor'])->required()
+                            ->visible(fn (Get $get) => $get('site_theme') === 'midnight')->helperText('Midnight theme only.'),
+                        ColorPicker::make('primary_color')->label('Brand color')->required()
+                            ->visible(fn (Get $get) => $get('site_theme') === 'midnight')->helperText('Midnight theme only; Studio and Graphite use their own.'),
                         ColorPicker::make('accent_color')->required(),
                         Textarea::make('footer_text')->rows(2)->columnSpanFull(),
                         KeyValue::make('social_links')->keyLabel('Network')->valueLabel('URL')

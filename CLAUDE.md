@@ -36,3 +36,10 @@ a setting (`App\Support\Settings`, `setting('key')`) or database content.
 - Tests pass on SQLite and MySQL; don't assume auto-increment IDs in tests.
 - `search_engines_blocked` setting (`site:install --hidden`) hides test/staging installs:
   noindex meta + X-Robots-Tag on every response, robots.txt `Disallow: /`, no IndexNow.
+- Themes (`App\Support\Themes`, setting `site_theme`): midnight / studio / graphite. Tokens live in
+  `[data-theme]` blocks in app.css; the download page has one view per theme in
+  `items/countdown/{theme}.blade.php`. Staff can preview with `?preview_theme=`. Midnight alone
+  uses the `theme` color mode and `primary_color`.
+- New ad zones get one BannerPromote starter ad once (`bannerpromote_seeded_zones`); ads an admin
+  removes are never re-added. Keep ads labeled and clear of the download button (ad-network rules).
+- `<x-member-cta>` (card/strip/inline) shows only to non-members when plans are on offer.

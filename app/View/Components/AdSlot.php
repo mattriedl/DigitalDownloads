@@ -22,7 +22,7 @@ class AdSlot extends Component
 
     public bool $placeholder = false;
 
-    public function __construct(public string $zone, public ?int $category = null, public string $class = '')
+    public function __construct(public string $zone, public ?int $category = null, public string $class = '', public bool $label = false)
     {
         if (! setting('ads_enabled', true)) {
             return;

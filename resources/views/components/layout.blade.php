@@ -13,12 +13,13 @@
     $fullTitle = $title ? \Illuminate\Support\Str::limit($title, 70, '').$suffix : (setting('seo_home_title') ?: $siteName);
     $metaDescription = \Illuminate\Support\Str::limit(strip_tags((string) ($description ?: setting('seo_home_description') ?: setting('site_tagline'))), 160, '');
     $ogImage = $image ?: (setting('og_image') ? asset('storage/'.setting('og_image')) : null);
-    $theme = setting('theme', 'dark');
+    $siteTheme = \App\Support\Themes::current();
+    $theme = \App\Support\Themes::mode($siteTheme); // dark, light or auto
     $logo = setting('logo_dark') && $theme !== 'light' ? setting('logo_dark') : setting('logo');
     $nav = app(\App\Support\SiteData::class);
 @endphp
 <!DOCTYPE html>
-<html lang="en" class="{{ $theme === 'dark' ? 'dark' : '' }}">
+<html lang="en" data-theme="{{ $siteTheme }}" class="{{ $theme === 'dark' ? 'dark' : '' }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,7 +38,7 @@
     @if ($theme === 'auto')
         <script>if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.classList.add('dark');</script>
     @endif
-    <style>:root, .dark { --c-brand: {{ setting('primary_color', '#22c55e') }}; }</style>
+    @if ($siteTheme === 'midnight')<style>:root, .dark { --c-brand: {{ setting('primary_color', '#22c55e') }}; }</style>@endif
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @if (setting('ads_enabled', true) && setting('adsense_publisher_id'))
@@ -55,7 +56,7 @@
 <body class="min-h-screen pb-16 md:pb-0">
 <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-brand focus:px-3 focus:py-2 focus:text-brand-ink">Skip to content</a>
 
-<header class="border-b border-rule bg-surface">
+<header class="site-header border-b border-rule bg-surface">
     <div class="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3">
         <button type="button" class="-ml-1 rounded p-1.5 text-muted hover:text-ink lg:hidden" data-toggle="mobile-nav" aria-controls="mobile-nav" aria-expanded="false" aria-label="Open menu">
             <x-ui-icon name="menu" class="size-6"/>

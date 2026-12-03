@@ -44,6 +44,10 @@ if (countdown) {
     const total = Number(countdown.dataset.countdown) || 0;
     const ring = countdown.querySelector('[data-ring]');
     const number = countdown.querySelector('[data-seconds]');
+    // Theme-specific progress displays: a bar (Studio), segments and steps (Graphite).
+    const meter = countdown.querySelector('[data-meter]');
+    const segments = [...countdown.querySelectorAll('[data-segments] > *')];
+    const steps = [...countdown.querySelectorAll('[data-step]')];
     const ready = document.querySelectorAll('[data-ready]');
     const waiting = document.querySelectorAll('[data-waiting]');
     const circumference = ring ? Number(ring.getAttribute('stroke-dasharray')) : 0;
@@ -52,6 +56,20 @@ if (countdown) {
     const draw = () => {
         if (number) number.textContent = String(left);
         if (ring && total > 0) ring.style.strokeDashoffset = String(circumference * (left / total));
+        const done = total > 0 ? (total - left) / total : 1;
+        if (meter) meter.style.width = `${done * 100}%`;
+        const lit = Math.round(done * segments.length);
+        segments.forEach((seg, i) => {
+            seg.classList.toggle('bg-brand', i < lit);
+            seg.classList.toggle('bg-raised', i >= lit);
+        });
+        // Each step is done once the countdown passes its share; the next one shows as in progress.
+        let current = false;
+        steps.forEach((step) => {
+            const finished = done >= Number(step.dataset.step) - 1e-6;
+            step.setAttribute('data-state', finished ? 'done' : current ? 'todo' : 'active');
+            if (!finished) current = true;
+        });
     };
 
     const finish = () => {

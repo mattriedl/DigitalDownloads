@@ -6,7 +6,8 @@
         $mobileSize = \App\Support\BannerPromote::size($ad->mobile_spot);
     }
 @endphp
-<aside {{ $attributes->merge(['class' => 'flex w-full justify-center '.$class]) }} aria-label="Advertisement">
+<aside {{ $attributes->merge(['class' => 'flex w-full flex-col items-center '.$class]) }} aria-label="Advertisement">
+    @if ($label)<p class="ad-label">Advertisement</p>@endif
     @if ($ad && $ad->type === \App\Models\Ad::TYPE_BANNERPROMOTE)
         {{--
             The spot name is set just before BannerPromote's script runs (see the layout), picking the

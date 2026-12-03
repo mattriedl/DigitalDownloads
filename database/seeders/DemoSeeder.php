@@ -5,7 +5,9 @@ namespace Database\Seeders;
 use App\Models\Category;
 use App\Models\Item;
 use App\Models\ItemLink;
+use App\Models\Plan;
 use App\Models\Tag;
+use App\Support\Settings;
 use Illuminate\Database\Seeder;
 
 /**
@@ -91,5 +93,24 @@ class DemoSeeder extends Seeder
                 $item->tags()->sync($tags->random(2)->pluck('id'));
             }
         }
+
+        $this->plans();
+    }
+
+    /** Two sample plans, so the membership prompts and page can be seen on a staging site. */
+    private function plans(): void
+    {
+        foreach ([
+            ['Premium', 4.99, 'month', 0],
+            ['Premium yearly', 39.00, 'year', 1],
+        ] as [$name, $price, $interval, $order]) {
+            Plan::firstOrCreate(['name' => $name], [
+                'price' => $price,
+                'interval' => $interval,
+                'perks' => ['no_ads', 'no_countdown', 'priority_downloads'],
+                'sort_order' => $order,
+            ]);
+        }
+        app(Settings::class)->set('memberships_enabled', true, 'payments');
     }
 }

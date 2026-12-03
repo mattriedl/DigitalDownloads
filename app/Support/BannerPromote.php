@@ -37,9 +37,22 @@ class BannerPromote
         'download_countdown_top' => ['leaderboard', 'mobile-banner'],
         'download_countdown_main' => ['large-rectangle', 'medium-rectangle'],
         'download_countdown_bottom' => ['leaderboard', 'medium-rectangle'],
+        'download_side_left' => ['medium-rectangle', null],
+        'download_side_left_2' => ['medium-rectangle', null],
+        'download_rail' => ['half-page', 'medium-rectangle'],
+        'download_below_button' => ['large-rectangle', 'medium-rectangle'],
+        'download_below_button_2' => ['large-rectangle', null],
         'blog_in_article' => ['large-rectangle', 'medium-rectangle'],
         'footer_leaderboard' => ['leaderboard', 'mobile-banner'],
         'sticky_mobile_footer' => ['mobile-banner', null],
+    ];
+
+    /** The zones that existed when starter ads were first added (sites that only have the old flag). */
+    public const FIRST_ZONES = [
+        'header_leaderboard', 'header_mobile', 'home_between_sections', 'category_top', 'sidebar_top',
+        'sidebar_middle', 'sidebar_bottom', 'item_above_details', 'item_in_description', 'item_below_download',
+        'download_countdown_top', 'download_countdown_main', 'download_countdown_bottom', 'blog_in_article',
+        'footer_leaderboard', 'sticky_mobile_footer',
     ];
 
     public static function options(): array

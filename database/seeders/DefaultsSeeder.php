@@ -50,6 +50,11 @@ class DefaultsSeeder extends Seeder
             ['download_countdown_top', 'Download page top', 'Top of the countdown page', 728, 90],
             ['download_countdown_main', 'Download page main', 'Beside the countdown timer', 336, 280],
             ['download_countdown_bottom', 'Download page bottom', 'Under the countdown timer', 728, 90],
+            ['download_side_left', 'Download page left column', 'Left of the timer (Studio theme), desktop', 300, 250],
+            ['download_side_left_2', 'Download page left column 2', 'Second ad left of the timer (Studio theme), desktop', 300, 250],
+            ['download_rail', 'Download page side rail', 'Tall ad that stays in view beside the timer (Studio, Graphite)', 300, 600],
+            ['download_below_button', 'Download page under button', 'Under the download button (Studio, Graphite)', 336, 280],
+            ['download_below_button_2', 'Download page under button 2', 'Second ad under the download button (Graphite), desktop', 336, 280],
             ['blog_in_article', 'Blog in-article', 'Inside blog posts', 336, 280],
             ['footer_leaderboard', 'Footer leaderboard', 'Above the footer', 728, 90],
             ['sticky_mobile_footer', 'Sticky mobile footer', 'Pinned to the bottom on phones', 320, 50],
@@ -72,13 +77,18 @@ class DefaultsSeeder extends Seeder
     private function bannerPromoteAds(): void
     {
         $settings = app(Settings::class);
-        if ($settings->get('bannerpromote_seeded')) {
-            return;
-        }
+        // Zones already given their starter ad. Sites set up before this list existed had every
+        // zone of the time filled at once (the old 'bannerpromote_seeded' flag).
+        $done = $settings->get('bannerpromote_seeded_zones')
+            ?? ($settings->get('bannerpromote_seeded') ? BannerPromote::FIRST_ZONES : []);
 
         foreach (AdZone::all() as $zone) {
             [$spot, $mobileSpot] = BannerPromote::ZONE_SPOTS[$zone->key] ?? [null, null];
-            if (! $spot || $zone->ads()->exists()) {
+            if (! $spot || in_array($zone->key, $done, true)) {
+                continue;
+            }
+            $done[] = $zone->key;
+            if ($zone->ads()->exists()) {
                 continue;
             }
             $zone->ads()->create([
@@ -89,7 +99,7 @@ class DefaultsSeeder extends Seeder
             ]);
         }
 
-        $settings->set('bannerpromote_seeded', now()->toIso8601String(), 'system');
+        $settings->set('bannerpromote_seeded_zones', array_values(array_unique($done)), 'system');
     }
 
     private function settings(): void
@@ -109,7 +119,8 @@ class DefaultsSeeder extends Seeder
                 'logo' => null,
                 'logo_dark' => null,
                 'favicon' => null,
-                'theme' => 'dark', // dark, light, auto
+                'site_theme' => 'midnight', // App\Support\Themes: midnight, studio, graphite
+                'theme' => 'dark', // Midnight's color mode: dark, light, auto
                 'primary_color' => '#22c55e',
                 'accent_color' => '#f59e0b',
                 'footer_text' => null,

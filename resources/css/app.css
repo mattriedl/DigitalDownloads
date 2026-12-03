@@ -13,8 +13,9 @@
  * without rebuilding assets. Light values first, dark overrides below.
  */
 @theme inline {
-    --font-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
-    --font-display: 'Archivo Narrow', 'Archivo', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: var(--f-sans);
+    --font-display: var(--f-display);
+    --radius-lg: var(--r-panel);
 
     --color-page: var(--c-page);
     --color-surface: var(--c-surface);
@@ -25,9 +26,14 @@
     --color-brand: var(--c-brand);
     --color-brand-ink: var(--c-brand-ink);
     --color-star: var(--c-star);
+    --color-brand-soft: var(--c-brand-soft);
 }
 
 :root {
+    --f-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+    --f-display: 'Archivo Narrow', 'Archivo', ui-sans-serif, system-ui, sans-serif;
+    --r-panel: 0.5rem;
+    --c-brand-soft: color-mix(in oklab, var(--c-brand) 14%, transparent);
     --c-page: #eef1f6;
     --c-surface: #ffffff;
     --c-raised: #f4f6fa;
@@ -47,6 +53,47 @@
     --c-ink: #e8edf4;
     --c-muted: #8b9ab0;
     --c-star: #f5a524;
+    color-scheme: dark;
+}
+
+/*
+ * Studio: light and editorial. Porcelain page, white cards on hairline rules, cobalt accent,
+ * Schibsted Grotesk throughout. Selected in Site settings > Branding (App\Support\Themes).
+ */
+[data-theme='studio'] {
+    --f-sans: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --f-display: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --r-panel: 0.75rem;
+    --c-page: #f2f4f7;
+    --c-surface: #ffffff;
+    --c-raised: #eceff4;
+    --c-rule: #d6dce5;
+    --c-ink: #121926;
+    --c-muted: #566174;
+    --c-brand: #2a55c7;
+    --c-brand-ink: #ffffff;
+    --c-brand-soft: #e7edfb;
+    --c-star: #b7791f;
+}
+
+/*
+ * Graphite: warm charcoal, amber accent, rounder panels, Bricolage Grotesque headings.
+ * Dark without the blue cast of Midnight.
+ */
+[data-theme='graphite'] {
+    --f-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+    --f-display: 'Bricolage Grotesque', 'Archivo', ui-sans-serif, system-ui, sans-serif;
+    --r-panel: 0.875rem;
+    --c-page: #1c1e22;
+    --c-surface: #24272c;
+    --c-raised: #2d3137;
+    --c-rule: #3b4048;
+    --c-ink: #eeeae3;
+    --c-muted: #a8a196;
+    --c-brand: #d6a24a;
+    --c-brand-ink: #1f1a12;
+    --c-brand-soft: rgb(214 162 74 / 0.14);
+    --c-star: #e0ad55;
     color-scheme: dark;
 }
 
@@ -170,4 +217,52 @@
     .scrollbar-none::-webkit-scrollbar {
         display: none;
     }
+}
+
+/* ---- Theme details beyond colors ------------------------------------------------ */
+
+/* Studio: cobalt top rule on the header, softer download button, chip-style category strip */
+[data-theme='studio'] .site-header {
+    border-top: 3px solid var(--c-brand);
+}
+
+[data-theme='studio'] .btn-download {
+    border-radius: 0.6rem;
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.25) inset, 0 6px 16px -6px rgb(42 85 199 / 0.55);
+}
+
+[data-theme='studio'] .panel {
+    box-shadow: 0 1px 2px rgb(18 25 38 / 0.04);
+}
+
+[data-theme='studio'] h1,
+[data-theme='studio'] h2,
+[data-theme='studio'] h3 {
+    letter-spacing: -0.02em;
+}
+
+/* Graphite: warmer header, rounder controls, heavier display headings */
+[data-theme='graphite'] .site-header {
+    background: #202327;
+}
+
+[data-theme='graphite'] .btn-download {
+    border-radius: 0.75rem;
+    box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.22), 0 8px 22px -10px rgb(214 162 74 / 0.6);
+}
+
+[data-theme='graphite'] .btn-quiet,
+[data-theme='graphite'] .field {
+    border-radius: 0.6rem;
+}
+
+[data-theme='graphite'] h1,
+[data-theme='graphite'] h2 {
+    font-weight: 700;
+    letter-spacing: -0.015em;
+}
+
+/* Small label above every ad, so sponsored content is never mistaken for the site's own buttons */
+.ad-label {
+    @apply mb-1 text-center text-[11px] text-muted;
 }
