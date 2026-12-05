@@ -226,17 +226,17 @@
 [data-theme='sage'] {
     --f-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
     --f-display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-    --r-panel: 0.5rem;
-    --c-page: #edf1ec;
-    --c-surface: #fbfcfa;
-    --c-raised: #e3e9e2;
-    --c-rule: #cdd7cc;
-    --c-ink: #1a2620;
-    --c-muted: #56655c;
-    --c-brand: #2e6a4f;
+    --r-panel: 0.25rem;
+    --c-page: #e6ebe2;
+    --c-surface: #f2f5ef;
+    --c-raised: #dbe3d6;
+    --c-rule: #c2cdbe;
+    --c-ink: #16221b;
+    --c-muted: #4f5e53;
+    --c-brand: #24573f;
     --c-brand-ink: #ffffff;
-    --c-brand-soft: #dcebe2;
-    --c-star: #a8741a;
+    --c-brand-soft: #d5e5da;
+    --c-star: #9a6a12;
 }
 
 /*
@@ -308,9 +308,55 @@
     @apply mb-1 text-center text-[11px] text-muted;
 }
 
-/* Sage: serif headings, forest rule under the header, ticket notches */
+/*
+ * Sage, beyond colors: a forest-green header band, flat catalog sections divided by ink rules
+ * instead of white cards, serif titles, square corners. Deliberately unlike Studio's white cards.
+ */
 [data-theme='sage'] .site-header {
-    border-bottom: 2px solid var(--c-brand);
+    /* Re-point the tokens inside the header, so everything in it turns light-on-green */
+    --c-surface: #1f4a36;
+    --c-raised: rgb(255 255 255 / 0.1);
+    --c-rule: rgb(255 255 255 / 0.16);
+    --c-ink: #f1f5ee;
+    --c-muted: #b9cdbf;
+    --c-brand: #e4ecdf;
+    --c-brand-ink: #1f4a36;
+    background: var(--c-surface);
+    color: var(--c-ink);
+    border-bottom: 0;
+}
+
+[data-theme='sage'] .site-header .field {
+    background: rgb(255 255 255 / 0.1);
+    border-color: rgb(255 255 255 / 0.18);
+    color: var(--c-ink);
+}
+
+[data-theme='sage'] .site-header .field::placeholder {
+    color: var(--c-muted);
+}
+
+[data-theme='sage'] .site-header nav[aria-label='Categories'] {
+    background: #1a3f2e;
+}
+
+/* Sections sit on the page itself: a heavy ink rule on top, no card, no shadow */
+[data-theme='sage'] .panel {
+    background: transparent;
+    border: 0;
+    border-top: 2px solid var(--c-ink);
+    border-radius: 0;
+}
+
+[data-theme='sage'] .panel-solid {
+    background: var(--c-surface);
+    border: 1px solid var(--c-rule);
+    border-radius: var(--r-panel);
+}
+
+[data-theme='sage'] .section-title {
+    font-size: 1.5rem;
+    font-weight: 600;
 }
 
 [data-theme='sage'] h1,
@@ -319,8 +365,9 @@
     letter-spacing: -0.01em;
 }
 
-[data-theme='sage'] .btn-download {
-    border-radius: 0.375rem;
+[data-theme='sage'] .btn-download,
+[data-theme='sage'] .btn-quiet {
+    border-radius: 0.25rem;
 }
 
 .ticket-notch {

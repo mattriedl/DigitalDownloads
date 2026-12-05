@@ -37,11 +37,20 @@
             <div class="mb-3 flex items-baseline justify-between">
                 <h2 id="featured" class="section-title text-2xl">Featured</h2>
             </div>
-            <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                @foreach ($featured as $item)
-                    <x-item-tile :item="$item"/>
-                @endforeach
-            </div>
+            @if (\App\Support\Themes::current() === 'sage')
+                {{-- Sage lists featured items like a catalog page: two columns of rows with descriptions --}}
+                <div class="grid border-t-2 border-ink md:grid-cols-2 md:gap-x-8">
+                    @foreach ($featured as $item)
+                        <x-item-row :item="$item"/>
+                    @endforeach
+                </div>
+            @else
+                <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                    @foreach ($featured as $item)
+                        <x-item-tile :item="$item"/>
+                    @endforeach
+                </div>
+            @endif
         </section>
     @endif
 

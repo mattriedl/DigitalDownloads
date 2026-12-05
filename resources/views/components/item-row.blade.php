@@ -1,6 +1,6 @@
 @props(['item', 'rank' => null, 'compact' => false])
 {{-- One catalog row: the main way items are listed across the site --}}
-<article class="group relative flex gap-4 border-b border-rule px-4 py-4 last:border-b-0 hover:bg-raised/60">
+<article {{ $attributes->class('group relative flex gap-4 border-b border-rule px-4 py-4 last:border-b-0 hover:bg-raised/60') }}>
     @if ($rank)
         <span class="w-6 shrink-0 self-center text-right font-display text-2xl font-bold text-muted">{{ $rank }}</span>
     @endif

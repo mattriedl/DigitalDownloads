@@ -6,7 +6,7 @@
 <div class="mx-auto max-w-6xl space-y-8">
     <x-ad-slot zone="download_countdown_top" :category="$item->category_id" :label="true"/>
 
-    <section class="panel relative" data-countdown="{{ $seconds }}" aria-live="polite">
+    <section class="panel panel-solid relative" data-countdown="{{ $seconds }}" aria-live="polite">
         <div class="grid md:grid-cols-[minmax(0,1fr)_17rem]">
             <div class="p-6 sm:p-8">
                 <p class="text-sm font-medium text-brand">Your download</p>
