@@ -33,8 +33,8 @@
                     <dd class="text-right font-semibold text-brand">Instant</dd>
                 </div>
             </dl>
-            <a href="{{ route('membership') }}" class="btn-download justify-self-start px-5 py-2.5 text-base md:justify-self-end">
-                Skip the wait @if ($from)<span class="font-sans text-sm font-medium opacity-80">· {{ $from }}</span>@endif
+            <a href="{{ route('membership') }}" class="btn-quiet justify-self-start border-brand px-5 py-2.5 font-semibold text-brand md:justify-self-end">
+                Skip the wait @if ($from)<span class="font-normal text-muted">· {{ $from }}</span>@endif
             </a>
         </aside>
     @elseif ($variant === 'band')
@@ -53,30 +53,35 @@
     @elseif ($variant === 'spotlight')
         {{-- Aubergine: the plans themselves, priced, under the timer --}}
         @php($plans = \App\Support\Membership::plans()->take(2))
-        <aside {{ $attributes->merge(['class' => 'rounded-[var(--r-panel)] border border-rule bg-raised p-5']) }} aria-label="Membership">
-            <p class="font-display text-lg font-semibold">Done waiting? Go premium.</p>
-            <p class="mt-1 text-sm text-muted">Instant downloads and no ads on any page.</p>
-            <div class="mt-4 grid gap-2 {{ $plans->count() > 1 ? 'grid-cols-2' : '' }}">
+        <aside {{ $attributes->merge(['class' => 'grid items-center gap-4 rounded-[var(--r-panel)] border border-rule bg-raised p-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]']) }} aria-label="Membership">
+            <div>
+                <p class="font-display text-lg font-semibold">Done waiting? Go premium.</p>
+                <p class="mt-1 text-sm text-muted">Instant downloads and no ads on any page.</p>
+                <a href="{{ route('membership') }}" class="mt-2 inline-flex text-sm font-semibold text-brand hover:underline">Compare plans</a>
+            </div>
+            <div class="grid gap-2 {{ $plans->count() > 1 ? 'grid-cols-2' : '' }}">
                 @foreach ($plans as $plan)
-                    <a href="{{ route('membership') }}" class="rounded-lg border px-3 py-2.5 transition-colors hover:border-brand {{ $plan->interval === 'year' ? 'border-brand/60 bg-brand-soft' : 'border-rule' }}">
+                    <a href="{{ route('membership') }}" class="rounded-lg border px-3 py-2.5 transition-colors hover:border-brand {{ $plan->interval === 'year' ? 'border-brand/60 bg-brand-soft' : 'border-rule bg-surface' }}">
                         <span class="block text-xs text-muted">{{ $plan->interval === 'year' ? 'Yearly · best value' : 'Monthly' }}</span>
                         <span class="block font-display text-lg font-semibold">{{ \App\Support\Membership::money((float) $plan->price, $plan->currency) }}<span class="text-sm font-normal text-muted">/{{ $plan->interval === 'year' ? 'yr' : 'mo' }}</span></span>
                     </a>
                 @endforeach
             </div>
-            <a href="{{ route('membership') }}" class="mt-3 inline-flex text-sm font-semibold text-brand hover:underline">Compare plans</a>
         </aside>
     @else
-        <aside {{ $attributes->merge(['class' => 'rounded-[var(--r-panel)] border border-brand/30 bg-brand-soft p-5']) }} aria-label="Membership">
-            <p class="flex items-center gap-2 font-display text-lg font-semibold">
-                <x-ui-icon name="bolt" class="size-5 text-brand"/> Skip the wait next time
-            </p>
-            <ul class="mt-3 space-y-1.5 text-sm">
-                <li class="flex gap-2"><x-ui-icon name="check" class="mt-0.5 size-4 shrink-0 text-brand"/>Downloads start instantly</li>
-                <li class="flex gap-2"><x-ui-icon name="check" class="mt-0.5 size-4 shrink-0 text-brand"/>No ads on any page</li>
-                <li class="flex gap-2"><x-ui-icon name="check" class="mt-0.5 size-4 shrink-0 text-brand"/>Cancel any time</li>
-            </ul>
-            <a href="{{ route('membership') }}" class="btn-quiet mt-4 w-full justify-center border-brand/40 font-semibold text-brand">
+        {{-- Studio: headline and perks on the left, the button on the right; stacks on phones --}}
+        <aside {{ $attributes->merge(['class' => 'grid items-center gap-4 rounded-[var(--r-panel)] border border-brand/30 bg-brand-soft px-5 py-4 sm:grid-cols-[minmax(0,1fr)_auto]']) }} aria-label="Membership">
+            <div class="min-w-0">
+                <p class="flex items-center gap-2 font-display text-lg font-semibold">
+                    <x-ui-icon name="bolt" class="size-5 text-brand"/> Skip the wait next time
+                </p>
+                <ul class="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                    <li class="flex items-center gap-1.5"><x-ui-icon name="check" class="size-4 text-brand"/>Downloads start instantly</li>
+                    <li class="flex items-center gap-1.5"><x-ui-icon name="check" class="size-4 text-brand"/>No ads on any page</li>
+                    <li class="flex items-center gap-1.5"><x-ui-icon name="check" class="size-4 text-brand"/>Cancel any time</li>
+                </ul>
+            </div>
+            <a href="{{ route('membership') }}" class="btn-quiet border-brand bg-surface px-5 py-2.5 font-semibold text-brand">
                 See membership @if ($from)<span class="font-normal text-muted">from {{ $from }}</span>@endif
             </a>
         </aside>

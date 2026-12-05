@@ -6,6 +6,7 @@
     'noindex' => false,
     'category' => null,
     'sidebar' => true,
+    'headerAd' => true, // download pages place their own banner beside the timer instead
 ])
 @php
     $siteName = setting('site_name', config('app.name'));
@@ -127,8 +128,10 @@
     </nav>
 </header>
 
-<x-ad-slot zone="header_leaderboard" :category="$category" class="mx-auto hidden max-w-7xl px-4 pt-4 md:flex"/>
-<x-ad-slot zone="header_mobile" :category="$category" class="px-4 pt-3 md:hidden"/>
+@if ($headerAd)
+    <x-ad-slot zone="header_leaderboard" :category="$category" class="mx-auto hidden max-w-7xl px-4 pt-4 md:flex"/>
+    <x-ad-slot zone="header_mobile" :category="$category" class="px-4 pt-3 md:hidden"/>
+@endif
 
 <div class="mx-auto max-w-7xl px-4 py-6">
     @if ($sidebar)

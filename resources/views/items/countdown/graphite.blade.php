@@ -7,10 +7,10 @@
     $steps = ['Finding the file', 'Checking the link is live', 'Ready to download'];
 @endphp
 <div class="mx-auto max-w-7xl">
-    <x-ad-slot zone="download_countdown_top" :category="$item->category_id" :label="true" class="mb-6"/>
+    <x-ad-slot zone="download_countdown_top" :category="$item->category_id" :label="true" class="mb-5"/>
 
     <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
-        <div class="min-w-0 space-y-6">
+        <div class="min-w-0 space-y-4">
             <x-member-cta variant="strip"/>
 
             <section class="panel p-6 sm:p-8" data-countdown="{{ $seconds }}" aria-live="polite">
