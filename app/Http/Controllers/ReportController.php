@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Validation\Rule;
 
-/** Visitors report a broken link, wrong info or a copyright problem from the item page. */
+/** Visitors report a broken link, wrong info or a copyright problem from the item or download page. */
 class ReportController extends Controller
 {
     public function store(Request $request, Item $item): RedirectResponse
@@ -44,7 +44,13 @@ class ReportController extends Controller
             'admin_url' => url('/admin/reports/'.$report->id),
         ]);
 
-        return redirect()->to(route('items.show', $item).'#report')
-            ->with('status', 'Thanks, we received your report and will look at it soon.');
+        $thanks = 'Thanks, we received your report and will look at it soon.';
+
+        // Sent from a download page (it names the link): go back there, not to the item page.
+        if ($report->item_link_id && $request->boolean('from_download')) {
+            return back()->with('report_status', $thanks);
+        }
+
+        return redirect()->to(route('items.show', $item).'#report')->with('status', $thanks);
     }
 }

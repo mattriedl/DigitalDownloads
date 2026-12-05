@@ -1,4 +1,4 @@
-@props(['variant' => 'card'])
+@props(['variant' => 'card', 'seconds' => null])
 {{-- "Skip the wait" prompt for visitors without a membership. Renders nothing for members or when no plans are on offer. --}}
 @if (\App\Support\Membership::shouldPitch())
     @php($from = \App\Support\Membership::fromPrice())
@@ -14,6 +14,58 @@
                 <span class="text-muted">Instant downloads, no ads @if ($from)· from {{ $from }}@endif</span></span>
             <span class="shrink-0 font-semibold text-brand group-hover:underline">Go premium</span>
         </a>
+    @elseif ($variant === 'compare')
+        {{-- Midnight: the visitor's wait next to a member's, as two bars --}}
+        <aside {{ $attributes->merge(['class' => 'panel grid items-center gap-5 p-5 sm:p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_auto]']) }} aria-label="Membership">
+            <div>
+                <p class="font-display text-2xl font-bold leading-tight">Waiting is optional</p>
+                <p class="mt-1 text-sm text-muted">Members go straight to the file, with no ads on the way.</p>
+            </div>
+            <dl class="space-y-2.5 text-sm">
+                <div class="grid grid-cols-[5.5rem_minmax(0,1fr)_3.5rem] items-center gap-3">
+                    <dt class="text-muted">You</dt>
+                    <dd class="h-2.5 rounded-full bg-rule"></dd>
+                    <dd class="text-right tabular-nums text-muted">{{ $seconds ?? 10 }} sec</dd>
+                </div>
+                <div class="grid grid-cols-[5.5rem_minmax(0,1fr)_3.5rem] items-center gap-3">
+                    <dt class="font-semibold">Members</dt>
+                    <dd class="h-2.5 w-3 rounded-full bg-brand"></dd>
+                    <dd class="text-right font-semibold text-brand">Instant</dd>
+                </div>
+            </dl>
+            <a href="{{ route('membership') }}" class="btn-download justify-self-start px-5 py-2.5 text-base md:justify-self-end">
+                Skip the wait @if ($from)<span class="font-sans text-sm font-medium opacity-80">· {{ $from }}</span>@endif
+            </a>
+        </aside>
+    @elseif ($variant === 'band')
+        {{-- Sage: a full-width band with a serif headline, the perks in a row and the price --}}
+        <aside {{ $attributes->merge(['class' => 'grid items-center gap-4 rounded-[var(--r-panel)] bg-brand px-6 py-5 text-brand-ink md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-8 md:px-8']) }} aria-label="Membership">
+            <p class="font-display text-2xl font-semibold leading-tight">Members don’t wait.</p>
+            <ul class="flex flex-wrap gap-x-5 gap-y-1 text-sm opacity-90">
+                <li class="flex items-center gap-1.5"><x-ui-icon name="check" class="size-4"/>Instant downloads</li>
+                <li class="flex items-center gap-1.5"><x-ui-icon name="check" class="size-4"/>No ads anywhere</li>
+                <li class="flex items-center gap-1.5"><x-ui-icon name="check" class="size-4"/>Cancel any time</li>
+            </ul>
+            <a href="{{ route('membership') }}" class="inline-flex items-center justify-center gap-2 rounded-md bg-surface px-5 py-2.5 font-semibold text-brand hover:opacity-90">
+                Join @if ($from)<span class="font-normal text-muted">from {{ $from }}</span>@endif
+            </a>
+        </aside>
+    @elseif ($variant === 'spotlight')
+        {{-- Aubergine: the plans themselves, priced, under the timer --}}
+        @php($plans = \App\Support\Membership::plans()->take(2))
+        <aside {{ $attributes->merge(['class' => 'rounded-[var(--r-panel)] border border-rule bg-raised p-5']) }} aria-label="Membership">
+            <p class="font-display text-lg font-semibold">Done waiting? Go premium.</p>
+            <p class="mt-1 text-sm text-muted">Instant downloads and no ads on any page.</p>
+            <div class="mt-4 grid gap-2 {{ $plans->count() > 1 ? 'grid-cols-2' : '' }}">
+                @foreach ($plans as $plan)
+                    <a href="{{ route('membership') }}" class="rounded-lg border px-3 py-2.5 transition-colors hover:border-brand {{ $plan->interval === 'year' ? 'border-brand/60 bg-brand-soft' : 'border-rule' }}">
+                        <span class="block text-xs text-muted">{{ $plan->interval === 'year' ? 'Yearly · best value' : 'Monthly' }}</span>
+                        <span class="block font-display text-lg font-semibold">{{ \App\Support\Membership::money((float) $plan->price, $plan->currency) }}<span class="text-sm font-normal text-muted">/{{ $plan->interval === 'year' ? 'yr' : 'mo' }}</span></span>
+                    </a>
+                @endforeach
+            </div>
+            <a href="{{ route('membership') }}" class="mt-3 inline-flex text-sm font-semibold text-brand hover:underline">Compare plans</a>
+        </aside>
     @else
         <aside {{ $attributes->merge(['class' => 'rounded-[var(--r-panel)] border border-brand/30 bg-brand-soft p-5']) }} aria-label="Membership">
             <p class="flex items-center gap-2 font-display text-lg font-semibold">

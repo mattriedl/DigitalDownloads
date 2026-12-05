@@ -42,6 +42,7 @@ class BannerPromote
         'download_rail' => ['half-page', 'medium-rectangle'],
         'download_below_button' => ['large-rectangle', 'medium-rectangle'],
         'download_below_button_2' => ['large-rectangle', null],
+        'download_grid_3' => ['medium-rectangle', 'medium-rectangle'],
         'blog_in_article' => ['large-rectangle', 'medium-rectangle'],
         'footer_leaderboard' => ['leaderboard', 'mobile-banner'],
         'sticky_mobile_footer' => ['mobile-banner', null],

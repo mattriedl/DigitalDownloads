@@ -31,11 +31,15 @@
             </div>
 
             @include('items.countdown._ready', ['class' => 'mt-6'])
-            <x-member-cta variant="inline" class="mt-5"/>
+            <div class="mt-6 border-t border-rule pt-4">
+                @include('items.countdown._report-link')
+            </div>
         </section>
 
         <x-ad-slot zone="download_countdown_main" :category="$item->category_id"/>
     </div>
+
+    <x-member-cta variant="compare" :seconds="$seconds" class="mt-6"/>
 
     <div class="mt-6 space-y-6">
         @include('items.countdown._other-links')

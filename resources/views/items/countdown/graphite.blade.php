@@ -48,6 +48,9 @@
                 <p data-waiting class="mt-8 rounded-lg border border-dashed border-rule px-4 py-3.5 text-center text-sm text-muted">
                     The download button appears here when the countdown ends. Keep this tab open.
                 </p>
+                <div class="mt-6 flex justify-end">
+                    @include('items.countdown._report-link')
+                </div>
             </section>
 
             {{-- Two rectangles side by side, a clear gap below the button --}}

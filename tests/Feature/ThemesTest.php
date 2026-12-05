@@ -38,6 +38,8 @@ class ThemesTest extends TestCase
             'midnight' => 'data-ring',
             'studio' => 'data-meter',
             'graphite' => 'data-segments',
+            'sage' => 'ticket-notch',
+            'aubergine' => 'data-conic',
         ];
 
         foreach ($marks as $theme => $mark) {
@@ -49,6 +51,10 @@ class ThemesTest extends TestCase
 
             // The real link is on the page but hidden until the countdown ends.
             $this->assertMatchesRegularExpression('/data-ready hidden[^>]*>\s*<a href="[^"]+\/go\//', $html, $theme);
+            // Every theme can report the link, and has its own membership prompt.
+            $this->assertStringContainsString('Report this download', $html, $theme);
+            $this->assertStringContainsString('name="item_link_id"', $html, $theme);
+            $this->assertStringContainsString(route('membership'), $html, $theme);
             $this->get('/')->assertOk()->assertSee('data-theme="'.$theme.'"', false);
         }
     }
@@ -112,5 +118,22 @@ class ThemesTest extends TestCase
         AdZone::where('key', 'download_side_left')->first()->ads()->delete();
         $this->seed(DefaultsSeeder::class);
         $this->assertSame(0, AdZone::where('key', 'download_side_left')->first()->ads()->count());
+    }
+
+    public function test_a_report_from_the_download_page_names_the_link_and_returns_there(): void
+    {
+        $link = $this->item->links()->firstOrFail();
+        $page = route('items.get', [$this->item, $link]);
+
+        $this->from($page)->post(route('items.report', $this->item), [
+            'type' => 'broken_link', 'item_link_id' => $link->id, 'from_download' => 1,
+        ])->assertRedirect($page)->assertSessionHas('report_status');
+
+        $this->assertDatabaseHas('reports', ['item_id' => $this->item->id, 'item_link_id' => $link->id, 'type' => 'broken_link']);
+        $this->get($page)->assertSee('we received your report');
+
+        // From the item page it still goes back to the item page.
+        $this->post(route('items.report', $this->item), ['type' => 'wrong_info'])
+            ->assertRedirect(route('items.show', $this->item).'#report');
     }
 }

@@ -14,6 +14,17 @@ class Report extends Model
 
     public const TYPES = ['broken_link', 'dmca', 'wrong_info', 'other'];
 
+    /** What visitors see in the report form: [type => label]. */
+    public static function labels(): array
+    {
+        return [
+            'broken_link' => 'Download link does not work',
+            'dmca' => 'Copyright complaint (DMCA)',
+            'wrong_info' => 'Wrong or outdated information',
+            'other' => 'Something else',
+        ];
+    }
+
     protected $guarded = ['id'];
 
     protected function casts(): array

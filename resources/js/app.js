@@ -46,6 +46,7 @@ if (countdown) {
     const number = countdown.querySelector('[data-seconds]');
     // Theme-specific progress displays: a bar (Studio), segments and steps (Graphite).
     const meter = countdown.querySelector('[data-meter]');
+    const conic = countdown.querySelector('[data-conic]');
     const segments = [...countdown.querySelectorAll('[data-segments] > *')];
     const steps = [...countdown.querySelectorAll('[data-step]')];
     const ready = document.querySelectorAll('[data-ready]');
@@ -58,6 +59,7 @@ if (countdown) {
         if (ring && total > 0) ring.style.strokeDashoffset = String(circumference * (left / total));
         const done = total > 0 ? (total - left) / total : 1;
         if (meter) meter.style.width = `${done * 100}%`;
+        if (conic) conic.style.setProperty('--p', `${done * 360}deg`);
         const lit = Math.round(done * segments.length);
         segments.forEach((seg, i) => {
             seg.classList.toggle('bg-brand', i < lit);

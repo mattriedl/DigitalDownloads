@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Item;
-use App\Models\Report;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -42,12 +41,6 @@ class ItemController extends Controller
             'isSaved' => $user ? $user->favorites()->whereKey($item->id)->exists() : false,
             'myReview' => $user ? $item->reviews()->where('user_id', $user->id)->first() : null,
             'related' => $related,
-            'reportTypes' => collect(Report::TYPES)->mapWithKeys(fn ($t) => [$t => match ($t) {
-                'broken_link' => 'Download link does not work',
-                'dmca' => 'Copyright complaint (DMCA)',
-                'wrong_info' => 'Wrong or outdated information',
-                default => 'Something else',
-            }]),
         ]);
     }
 }

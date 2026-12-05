@@ -42,6 +42,10 @@
                     </div>
                     @include('items.countdown._ready', ['class' => 'mt-4', 'wide' => true])
                 </div>
+                <div class="flex items-center justify-between gap-3 border-t border-rule bg-raised/60 px-6 py-3 sm:px-8">
+                    <span class="text-sm text-muted">Links are checked every night.</span>
+                    @include('items.countdown._report-link')
+                </div>
             </section>
 
             <x-member-cta variant="card"/>

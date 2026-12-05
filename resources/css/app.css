@@ -219,6 +219,47 @@
     }
 }
 
+/*
+ * Sage: light sage page, forest-green accent, Source Serif headings over Archivo text.
+ * Calm and printed-feeling; the download page is laid out like a ticket.
+ */
+[data-theme='sage'] {
+    --f-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+    --f-display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --r-panel: 0.5rem;
+    --c-page: #edf1ec;
+    --c-surface: #fbfcfa;
+    --c-raised: #e3e9e2;
+    --c-rule: #cdd7cc;
+    --c-ink: #1a2620;
+    --c-muted: #56655c;
+    --c-brand: #2e6a4f;
+    --c-brand-ink: #ffffff;
+    --c-brand-soft: #dcebe2;
+    --c-star: #a8741a;
+}
+
+/*
+ * Aubergine: deep plum surfaces, soft lavender accent, Sora throughout.
+ * The download page splits into a fixed timer column and a scrolling column of ads.
+ */
+[data-theme='aubergine'] {
+    --f-sans: 'Sora', ui-sans-serif, system-ui, sans-serif;
+    --f-display: 'Sora', ui-sans-serif, system-ui, sans-serif;
+    --r-panel: 1rem;
+    --c-page: #1b1620;
+    --c-surface: #241d2b;
+    --c-raised: #2e2636;
+    --c-rule: #3e3448;
+    --c-ink: #f1ebf5;
+    --c-muted: #ada2b9;
+    --c-brand: #b9a2ea;
+    --c-brand-ink: #1b1620;
+    --c-brand-soft: rgb(185 162 234 / 0.14);
+    --c-star: #e2b864;
+    color-scheme: dark;
+}
+
 /* ---- Theme details beyond colors ------------------------------------------------ */
 
 /* Studio: cobalt top rule on the header, softer download button, chip-style category strip */
@@ -265,4 +306,54 @@
 /* Small label above every ad, so sponsored content is never mistaken for the site's own buttons */
 .ad-label {
     @apply mb-1 text-center text-[11px] text-muted;
+}
+
+/* Sage: serif headings, forest rule under the header, ticket notches */
+[data-theme='sage'] .site-header {
+    border-bottom: 2px solid var(--c-brand);
+}
+
+[data-theme='sage'] h1,
+[data-theme='sage'] h2 {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+[data-theme='sage'] .btn-download {
+    border-radius: 0.375rem;
+}
+
+.ticket-notch {
+    position: absolute;
+    left: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-left: -0.75rem;
+    border-radius: 9999px;
+    background: var(--c-page);
+}
+
+/* Aubergine: soft depth on panels, pill buttons, conic progress ring around the timer */
+[data-theme='aubergine'] .panel {
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 18px 40px -24px rgb(0 0 0 / 0.6);
+}
+
+[data-theme='aubergine'] .btn-download {
+    border-radius: 9999px;
+}
+
+[data-theme='aubergine'] .btn-quiet {
+    border-radius: 9999px;
+}
+
+.conic-ring {
+    --p: 0deg;
+    background: conic-gradient(var(--c-brand) var(--p), var(--c-rule) var(--p));
+    transition: --p 1s linear;
+}
+
+@property --p {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
 }

@@ -32,6 +32,18 @@ class Themes
             'dark' => true,
             'swatches' => ['#1c1e22', '#24272c', '#d6a24a'],
         ],
+        'sage' => [
+            'name' => 'Sage',
+            'description' => 'Light sage and forest green with serif headings. Download page laid out like a ticket, a membership band, then a row of three ads.',
+            'dark' => false,
+            'swatches' => ['#edf1ec', '#fbfcfa', '#2e6a4f'],
+        ],
+        'aubergine' => [
+            'name' => 'Aubergine',
+            'description' => 'Deep plum with a soft lavender accent. Split download page: the timer and plans stay put on the left while a column of ads scrolls on the right.',
+            'dark' => true,
+            'swatches' => ['#1b1620', '#241d2b', '#b9a2ea'],
+        ],
     ];
 
     /** The theme for this request: an admin's preview, else the site setting. */

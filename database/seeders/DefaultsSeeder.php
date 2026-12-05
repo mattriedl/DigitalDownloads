@@ -55,6 +55,7 @@ class DefaultsSeeder extends Seeder
             ['download_rail', 'Download page side rail', 'Tall ad that stays in view beside the timer (Studio, Graphite)', 300, 600],
             ['download_below_button', 'Download page under button', 'Under the download button (Studio, Graphite)', 336, 280],
             ['download_below_button_2', 'Download page under button 2', 'Second ad under the download button (Graphite), desktop', 336, 280],
+            ['download_grid_3', 'Download page sponsor row', 'Third ad in the row of sponsors (Sage) and the ad column (Aubergine)', 300, 250],
             ['blog_in_article', 'Blog in-article', 'Inside blog posts', 336, 280],
             ['footer_leaderboard', 'Footer leaderboard', 'Above the footer', 728, 90],
             ['sticky_mobile_footer', 'Sticky mobile footer', 'Pinned to the bottom on phones', 320, 50],
